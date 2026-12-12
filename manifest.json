@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ADO board: аватарки в чеклисте",
+  "version": "1.5",
+  "description": "Показывает аватар исполнителя у задач в чеклисте карточек доски TFS. Контекстное меню: Story Points = Remaining Work для US спринта.",
+  "permissions": ["contextMenus", "scripting", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://rxtfs.directum.ru/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
